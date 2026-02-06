@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Rugby TRC | Resultados y Clasificación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="fade-in">
+            <h1>RUGBY TRC</h1>
+            <p class="subtitle">Panel de Resultados y Clasificaciones</p>
+        </header>
+
+        <div id="category-switcher" class="category-switcher fade-in">
+            <!-- Botones dinámicos aquí -->
+        </div>
+
+        <div id="main-content" class="main-grid">
+            <div class="left-col">
+                <div class="card next-match-card fade-in" id="next-match-content">
+                    <!-- Contenido dinámico del próximo partido -->
+                </div>
+
+                <div class="card fade-in">
+                    <h2 class="card-title">Resultados Recientes</h2>
+                    <div id="results-list" class="results-list">
+                        <!-- Resultados dinámicos aquí -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="card fade-in">
+                    <h2 class="card-title">Clasificación</h2>
+                    <div id="standings-content">
+                        <!-- Clasificación dinámica aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

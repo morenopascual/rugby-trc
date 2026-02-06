@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
+
+:root {
+    /* WP Presets - Proporcionados por el usuario */
+    --wp--preset--aspect-ratio--square: 1;
+    --wp--preset--aspect-ratio--4-3: 4/3;
+    --wp--preset--aspect-ratio--3-4: 3/4;
+    --wp--preset--aspect-ratio--3-2: 3/2;
+    --wp--preset--aspect-ratio--2-3: 2/3;
+    --wp--preset--aspect-ratio--16-9: 16/9;
+    --wp--preset--aspect-ratio--9-16: 9/16;
+    --wp--preset--color--black: #000000;
+    --wp--preset--color--cyan-bluish-gray: #abb8c3;
+    --wp--preset--color--white: #ffffff;
+    --wp--preset--color--pale-pink: #f78da7;
+    --wp--preset--color--vivid-red: #cf2e2e;
+    --wp--preset--color--luminous-vivid-orange: #ff6900;
+    --wp--preset--color--luminous-vivid-amber: #fcb900;
+    --wp--preset--color--light-green-cyan: #7bdcb5;
+    --wp--preset--color--vivid-green-cyan: #00d084;
+    --wp--preset--color--pale-cyan-blue: #8ed1fc;
+    --wp--preset--color--vivid-cyan-blue: #0693e3;
+    --wp--preset--color--vivid-purple: #9b51e0;
+
+    /* Gradiantes TRC Sync */
+    --wp--preset--gradient--trc-yellow: linear-gradient(135deg, #FFD700 0%, #fcb900 100%);
+    --wp--preset--gradient--trc-dark: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    --wp--preset--gradient--trc-green: linear-gradient(135deg, #2e7d32 0%, #00d084 100%);
+
+    /* Espaciado y Sombras */
+    --wp--preset--spacing--20: 0.44rem;
+    --wp--preset--spacing--30: 0.67rem;
+    --wp--preset--spacing--40: 1rem;
+    --wp--preset--spacing--50: 1.5rem;
+    --wp--preset--spacing--60: 2.25rem;
+    --wp--preset--spacing--70: 3.38rem;
+    --wp--preset--spacing--80: 5.06rem;
+    --wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.5);
+    --wp--preset--shadow--natural: 6px 6px 15px rgba(0, 0, 0, 0.3);
+
+    /* Identidad TRC - Colores de los "Dragones" y "La Hormiga" */
+    --bg-main: #0a0a0a;
+    --bg-card: #151515;
+    --border-card: #222222;
+    --accent-yellow: #fcb900;
+    --accent-green: #00d084;
+    --text-main: #ffffff;
+    --text-muted: #888888;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(252, 185, 0, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(0, 208, 132, 0.05) 0%, transparent 40%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: var(--wp--preset--spacing--40);
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: var(--wp--preset--spacing--60);
+    border-bottom: 2px solid var(--accent-yellow);
+    padding-bottom: var(--wp--preset--spacing--40);
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent-yellow);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: var(--wp--preset--spacing--20);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.last-updated {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: var(--wp--preset--spacing--20);
+}
+
+.last-updated span {
+    color: var(--accent-yellow);
+    font-weight: 600;
+}
+
+/* Categorías interactuando con el amarillo TRC */
+.category-switcher {
+    display: flex;
+    justify-content: center;
+    gap: var(--wp--preset--spacing--30);
+    margin-bottom: var(--wp--preset--spacing--50);
+}
+
+.category-btn {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+    border-radius: 8px;
+    color: var(--text-main);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.category-btn:hover {
+    border-color: var(--accent-yellow);
+    background: #222;
+}
+
+.category-btn.active {
+    background: var(--accent-yellow);
+    color: #000;
+    border-color: var(--accent-yellow);
+    box-shadow: 0 4px 20px rgba(252, 185, 0, 0.3);
+}
+
+/* Layout */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--wp--preset--spacing--50);
+}
+
+@media (max-width: 1024px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tarjetas con estilo robusto TRC */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: var(--wp--preset--spacing--50);
+    box-shadow: var(--wp--preset--shadow--deep);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-title {
+    color: var(--accent-yellow);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--wp--preset--spacing--40);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-title::before {
+    content: '';
+    width: 6px;
+    height: 24px;
+    background: var(--accent-yellow);
+    border-radius: 3px;
+}
+
+/* Resultados */
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--30);
+}
+
+.result-item {
+    background: #1e1e1e;
+    padding: var(--wp--preset--spacing--40);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 100px 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    border-left: 4px solid transparent;
+    transition: var(--transition);
+}
+
+.result-item:hover {
+    border-left-color: var(--accent-yellow);
+    background: #252525;
+}
+
+.res-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.res-team {
+    font-weight: 600;
+}
+
+.res-team.home {
+    text-align: right;
+}
+
+.res-score {
+    background: #000;
+    color: var(--accent-yellow);
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-weight: 800;
+    min-width: 80px;
+    text-align: center;
+    border: 1px solid var(--accent-yellow);
+}
+
+/* Próximo Partido Style */
+.next-match-card {
+    background: linear-gradient(135deg, #151515 0%, #000 100%);
+    border: 1px solid #333;
+}
+
+.next-match-teams {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: var(--wp--preset--spacing--40) 0;
+    color: #fff;
+}
+
+.next-match-meta {
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Tabla Clasificación */
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.standings-table th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 2px solid #333;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.standings-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #222;
+}
+
+.standings-table tr:last-child td {
+    border-bottom: none;
+}
+
+.standings-table tr.highlight {
+    background: rgba(252, 185, 0, 0.1);
+}
+
+.standings-table tr.highlight td {
+    color: var(--accent-yellow);
+    font-weight: 700;
+}
+
+.pts-col {
+    font-weight: 800;
+    color: var(--accent-yellow);
+    text-align: center;
+}
+
+.pos-col {
+    width: 40px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
