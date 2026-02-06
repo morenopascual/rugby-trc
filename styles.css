@@ -308,3 +308,254 @@ h1 {
 .fade-in {
     animation: fadeInUp 0.5s ease-out forwards;
 }
+
+/* ========================================
+   RESPONSIVE DESIGN - MOBILE & TABLET
+   ======================================== */
+
+/* Tablets y pantallas medianas (768px - 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .category-buttons {
+        gap: 10px;
+    }
+
+    .category-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Móviles grandes y tablets pequeñas (481px - 768px) */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    header {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+    }
+
+    /* Botones de categoría en 2 columnas */
+    .category-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .category-btn {
+        padding: 14px 16px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* Secciones apiladas verticalmente */
+    .section {
+        margin-bottom: 20px;
+    }
+
+    .section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    /* Tarjetas de partido más compactas */
+    .match-card {
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+    .match-header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .match-date {
+        font-size: 0.85rem;
+    }
+
+    .match-time {
+        font-size: 0.75rem;
+    }
+
+    .teams {
+        gap: 10px;
+        margin: 12px 0;
+    }
+
+    .team {
+        font-size: 1rem;
+    }
+
+    .score {
+        font-size: 1.5rem;
+        margin: 0 12px;
+    }
+
+    .location {
+        font-size: 0.75rem;
+    }
+
+    /* Tabla de clasificación responsive */
+    .standings-table {
+        font-size: 0.85rem;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        padding: 10px 8px;
+    }
+
+    .standings-table th {
+        font-size: 0.7rem;
+    }
+
+    /* Ocultar columnas menos importantes en móvil */
+    .standings-table th:nth-child(4),
+    .standings-table td:nth-child(4),
+    .standings-table th:nth-child(5),
+    .standings-table td:nth-child(5) {
+        display: none;
+    }
+
+    /* Timestamp más pequeño */
+    .last-updated {
+        font-size: 0.7rem;
+        padding: 8px 12px;
+    }
+}
+
+/* Móviles pequeños (hasta 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    header {
+        padding: 15px 10px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    /* Botones de categoría en columna única para móviles muy pequeños */
+    .category-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .category-btn {
+        padding: 16px;
+        font-size: 0.9rem;
+    }
+
+    .section h2 {
+        font-size: 1.1rem;
+    }
+
+    .match-card {
+        padding: 14px;
+    }
+
+    .team {
+        font-size: 0.9rem;
+    }
+
+    .score {
+        font-size: 1.3rem;
+        margin: 0 10px;
+    }
+
+    .vs {
+        font-size: 0.7rem;
+    }
+
+    /* Tabla aún más compacta */
+    .standings-table {
+        font-size: 0.8rem;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        padding: 8px 6px;
+    }
+
+    /* Mostrar solo: Pos, Equipo, PJ, Pts */
+    .standings-table th:nth-child(3),
+    .standings-table td:nth-child(3),
+    .standings-table th:nth-child(6),
+    .standings-table td:nth-child(6) {
+        display: table-cell;
+    }
+}
+
+/* Mejoras táctiles para dispositivos móviles */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Aumentar área de toque para botones */
+    .category-btn {
+        min-height: 48px;
+        touch-action: manipulation;
+    }
+
+    /* Eliminar efectos hover en dispositivos táctiles */
+    .category-btn:hover {
+        transform: none;
+    }
+
+    .category-btn:active {
+        transform: scale(0.98);
+    }
+
+    /* Mejorar feedback táctil */
+    .match-card {
+        -webkit-tap-highlight-color: rgba(252, 185, 0, 0.1);
+    }
+}
+
+/* Landscape en móviles */
+@media (max-width: 768px) and (orientation: landscape) {
+    .category-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .match-card {
+        padding: 12px;
+    }
+}
+
+/* Accesibilidad - Reducir movimiento para usuarios que lo prefieran */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
