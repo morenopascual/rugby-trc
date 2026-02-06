@@ -7,10 +7,10 @@ from datetime import datetime
 # Configuration
 CATEGORIES = {
     "Senior Masculino": "https://rugbymadrid.matchready.es/es/public/calendar/59/1/combined/",
-    "Senior Femenino": "https://rugbymadrid.matchready.es/es/public/calendar/59/54/combined/",
-    "Sub 18": "https://rugbymadrid.matchready.es/es/public/calendar/59/86/combined/",
-    "Sub 16": "https://rugbymadrid.matchready.es/es/public/calendar/59/126/combined/",
-    "Sub 14": "https://rugbymadrid.matchready.es/es/public/calendar/59/78/combined/"
+    "Senior Femenino": "https://rugbymadrid.matchready.es/es/public/calendar/65/147/combined/",
+    "Sub 18": "https://rugbymadrid.matchready.es/es/public/calendar/65/128/combined/",
+    "Sub 16": "https://rugbymadrid.matchready.es/es/public/calendar/65/48/combined/",
+    "Sub 14": "https://rugbymadrid.matchready.es/es/public/calendar/65/275/combined/"
 }
 
 # We use simplified keywords to match team names
@@ -76,9 +76,12 @@ def scrape_category(name, url):
 
         # Score (Position 3)
         score = tds[3].get_text(" ", strip=True)
+        row_text = row.get_text(" ", strip=True)
         
-        # A match is ended if it has a score or the date is clearly in the past
-        is_ended = 'eventEnded' in row.get('class', []) or (score and '-' in score and score.strip() != '-')
+        is_postponed = "Aplazado" in row_text or "Aplazado" in score
+        
+        # A match is ended if it has a score or the date is clearly in the past, or it is explicitly postponed
+        is_ended = 'eventEnded' in row.get('class', []) or (score and '-' in score and score.strip() != '-') or is_postponed
         
         # Location (Usually in Position 5 with "Campo:")
         location = ""
@@ -86,9 +89,14 @@ def scrape_category(name, url):
         if location_small:
             location = location_small.get_text(strip=True)
 
+        if time_str == "00:00":
+            display_time = "PENDIENTE"
+        else:
+            display_time = time_str
+
         match_info = {
             "date": date_str,
-            "time": time_str,
+            "time": display_time,
             "local": local_name,
             "visitor": visitor_name,
             "score": score,
@@ -98,6 +106,9 @@ def scrape_category(name, url):
         }
 
         if is_ended:
+            # For results: if it has no score but is marked as ended or is in the past, show as "Aplazado"
+            if not score or score.strip() == '-' or score.strip() == '':
+                match_info["score"] = "Aplazado"
             category_results.append(match_info)
         else:
             # For matches that are NOT ended
@@ -107,7 +118,7 @@ def scrape_category(name, url):
                     match_info["score"] = "Aplazado"
                 category_results.append(match_info)
             else:
-                # Future match
+                # Future match, not ended, not postponed
                 category_future_matches.append(match_info)
 
     # Cleanup internal helpers in results
